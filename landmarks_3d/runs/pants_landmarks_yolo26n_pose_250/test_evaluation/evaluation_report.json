@@ -1,0 +1,107 @@
+{
+  "schema": "robot3t-pants-pose-evaluation-v1",
+  "model": "D:\\Download\\robot3t_phun-main\\robot3t_phun-main\\landmarks_3d\\runs\\pants_landmarks_yolo26n_pose_250\\weights\\best.pt",
+  "split": "test",
+  "sample_count": 25,
+  "detected_samples": 25,
+  "missed_samples": [],
+  "detection_rate_percent": 100.0,
+  "keypoint_observation_count": 300,
+  "mean_error_px": 26.099340251804662,
+  "median_error_px": 24.546065826441826,
+  "p90_error_px": 44.247779980680704,
+  "max_error_px": 68.51946211381427,
+  "mean_normalized_error_percent_bbox_diagonal": 1.985548429452955,
+  "pck_20px_percent": 38.0,
+  "pck_40px_percent": 84.66666666666667,
+  "mean_error_3d_mm": 40.6372811469135,
+  "median_error_3d_mm": 31.264648168847412,
+  "p90_error_3d_mm": 80.77812401981329,
+  "constrained_to_mask": {
+    "mean_error_px": 20.891742740007036,
+    "median_error_px": 17.01462147546181,
+    "p90_error_px": 43.839306522384895,
+    "pck_20px_percent": 56.666666666666664,
+    "pck_40px_percent": 86.33333333333333,
+    "mean_error_3d_mm": 37.07592224213005,
+    "median_error_3d_mm": 28.582782627773888,
+    "p90_error_3d_mm": 75.01832840175268
+  },
+  "mean_keypoint_confidence": 0.8147853375474612,
+  "elapsed_seconds": 71.14315420000003,
+  "mean_end_to_end_ms_per_sample": 2845.7261680000006,
+  "per_landmark": {
+    "waist_left": {
+      "mean_error_px": 23.64098389391521,
+      "p90_error_px": 43.67344215966035,
+      "mean_error_3d_mm": 50.627777672522804,
+      "mean_confidence": 0.6389137589931488
+    },
+    "waist_center": {
+      "mean_error_px": 20.49274248347704,
+      "p90_error_px": 32.154963109926776,
+      "mean_error_3d_mm": 22.517289819856593,
+      "mean_confidence": 0.6799855589866638
+    },
+    "waist_right": {
+      "mean_error_px": 26.29034904561583,
+      "p90_error_px": 41.47736174931472,
+      "mean_error_3d_mm": 45.63359901525877,
+      "mean_confidence": 0.7247601985931397
+    },
+    "crotch": {
+      "mean_error_px": 37.01225277190153,
+      "p90_error_px": 50.67383475447416,
+      "mean_error_3d_mm": 57.453997514639724,
+      "mean_confidence": 0.8767471218109131
+    },
+    "thigh_left": {
+      "mean_error_px": 16.638490244339984,
+      "p90_error_px": 25.109754007465448,
+      "mean_error_3d_mm": 15.371145110244273,
+      "mean_confidence": 0.8719693279266357
+    },
+    "thigh_right": {
+      "mean_error_px": 22.339088933592215,
+      "p90_error_px": 34.23716357382012,
+      "mean_error_3d_mm": 19.87262535341896,
+      "mean_confidence": 0.8742834210395813
+    },
+    "knee_left": {
+      "mean_error_px": 41.7910809840235,
+      "p90_error_px": 64.60570686291418,
+      "mean_error_3d_mm": 37.63623304413293,
+      "mean_confidence": 0.8937763690948486
+    },
+    "knee_right": {
+      "mean_error_px": 36.29326449617152,
+      "p90_error_px": 55.77191465764891,
+      "mean_error_3d_mm": 32.043469869405556,
+      "mean_confidence": 0.949241681098938
+    },
+    "cuff_left_outer": {
+      "mean_error_px": 20.37217622244818,
+      "p90_error_px": 36.18679954794658,
+      "mean_error_3d_mm": 40.03007079074534,
+      "mean_confidence": 0.782541675567627
+    },
+    "cuff_left_inner": {
+      "mean_error_px": 21.881438552580093,
+      "p90_error_px": 32.32321650523503,
+      "mean_error_3d_mm": 58.76417867991173,
+      "mean_confidence": 0.8160372209548951
+    },
+    "cuff_right_inner": {
+      "mean_error_px": 26.76703235496976,
+      "p90_error_px": 36.54957649319469,
+      "mean_error_3d_mm": 55.98613644565607,
+      "mean_confidence": 0.8252714824676514
+    },
+    "cuff_right_outer": {
+      "mean_error_px": 19.67318303862108,
+      "p90_error_px": 28.393536112275303,
+      "mean_error_3d_mm": 51.710850447169285,
+      "mean_confidence": 0.843896234035492
+    }
+  }
+}

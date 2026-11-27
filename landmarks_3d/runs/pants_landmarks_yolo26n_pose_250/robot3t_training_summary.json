@@ -1,0 +1,9 @@
+{
+  "save_dir": "D:\\Download\\robot3t_phun-main\\robot3t_phun-main\\landmarks_3d\\runs\\pants_landmarks_yolo26n_pose_250",
+  "best_weights": "D:\\Download\\robot3t_phun-main\\robot3t_phun-main\\landmarks_3d\\runs\\pants_landmarks_yolo26n_pose_250\\weights\\best.pt",
+  "last_weights": "D:\\Download\\robot3t_phun-main\\robot3t_phun-main\\landmarks_3d\\runs\\pants_landmarks_yolo26n_pose_250\\weights\\last.pt",
+  "epochs_requested": 120,
+  "imgsz": 640,
+  "batch": 4,
+  "device": "0"
+}

@@ -1,0 +1,10 @@
+{
+  "python.defaultInterpreterPath": "${workspaceFolder}\\.venv_garment\\Scripts\\python.exe",
+  "python.terminal.activateEnvironment": true,
+  "code-runner.executorMap": {
+    "python": "D:\\Download\\robot3t_phun-main\\robot3t_phun-main\\.venv_garment\\Scripts\\python.exe -u"
+  },
+  "code-runner.cwd": "D:\\Download\\robot3t_phun-main\\robot3t_phun-main",
+  "code-runner.runInTerminal": true,
+  "task.allowAutomaticTasks": "on"
+}

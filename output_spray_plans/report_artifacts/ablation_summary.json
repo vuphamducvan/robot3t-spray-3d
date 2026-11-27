@@ -1,0 +1,82 @@
+{
+  "input_2d_vs_25d": {
+    "2D_flat_fixed_down": {
+      "e_d_mean_mm": 15.72,
+      "e_theta_mean_deg": 29.46
+    },
+    "2.5D_true_Z_normal_clamped": {
+      "e_d_mean_mm": 0.003,
+      "e_theta_mean_deg": 17.01
+    }
+  },
+  "p4_init_ablation": {
+    "P4_with_landmark_init_e_geo_mm": 12.59,
+    "P4_PCA_only_e_geo_mm": 13.58
+  },
+  "landmark_source_ablation": {
+    "Geometry_Extractor": {
+      "lm_3d_err_mm": 91.43,
+      "p3_e_geo_mm": 11.11
+    },
+    "YOLO_Pose_Raw": {
+      "lm_3d_err_mm": 33.51,
+      "p3_e_geo_mm": 10.32
+    },
+    "YOLO_Pose_Contour_Refined": {
+      "lm_3d_err_mm": 37.94,
+      "p3_e_geo_mm": 9.69
+    }
+  },
+  "hole_filling_5_methods": {
+    "KNN_IDW": {
+      "rmse_mm": 1.275,
+      "mae_mm": 0.892,
+      "p95_mm": 2.76,
+      "mean_patch_ms": 15.89
+    },
+    "ColorGuided": {
+      "rmse_mm": 1.229,
+      "mae_mm": 0.926,
+      "p95_mm": 2.579,
+      "mean_patch_ms": 23.88
+    },
+    "Laplacian": {
+      "rmse_mm": 1.198,
+      "mae_mm": 0.891,
+      "p95_mm": 2.536,
+      "mean_patch_ms": 0.59
+    },
+    "MLS_Plane": {
+      "rmse_mm": 2.687,
+      "mae_mm": 2.226,
+      "p95_mm": 4.998,
+      "mean_patch_ms": 305.22
+    },
+    "ThinPlate": {
+      "rmse_mm": 2.612,
+      "mae_mm": 2.112,
+      "p95_mm": 4.962,
+      "mean_patch_ms": 1.28
+    }
+  },
+  "vertical_mannequin_reachability": {
+    "mannequin_center_mm": [
+      700.0,
+      0.0
+    ],
+    "height_range_mm": [
+      220.0,
+      920.0
+    ],
+    "wrap_angle_range_deg": [
+      -65.0,
+      65.0
+    ],
+    "standoff_mm": 120.0,
+    "total_grid_poses": 132,
+    "feasible_poses": 132,
+    "reachability_percent": 100.0,
+    "max_feasible_wrap_angle_deg": 65.0,
+    "fixed_down_3dof_angle_error_deg": 90.0
+  }
+}

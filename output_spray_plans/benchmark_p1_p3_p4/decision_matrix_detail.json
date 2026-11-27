@@ -1,0 +1,236 @@
+{
+  "weights": {
+    "spray_quality": 0.3,
+    "geometry": 0.2,
+    "robustness": 0.15,
+    "feasibility_cycle": 0.15,
+    "speed_setup": 0.1,
+    "maintainability": 0.1
+  },
+  "scores": {
+    "P1": {
+      "hard_gates": {
+        "feasible_ge_95": true,
+        "e_geo_within_5_and_8_mm": false,
+        "t_gen_le_60s": true,
+        "all_passed": false
+      },
+      "group_scores": {
+        "spray_quality": 94.22,
+        "geometry": 58.48,
+        "robustness": 81.89,
+        "feasibility_cycle": 66.67,
+        "speed_setup": 98.17,
+        "maintainability": 95.0
+      },
+      "total_score_100": 81.56
+    },
+    "P3": {
+      "hard_gates": {
+        "feasible_ge_95": false,
+        "e_geo_within_5_and_8_mm": false,
+        "t_gen_le_60s": true,
+        "all_passed": false
+      },
+      "group_scores": {
+        "spray_quality": 84.77,
+        "geometry": 62.62,
+        "robustness": 71.23,
+        "feasibility_cycle": 31.83,
+        "speed_setup": 94.69,
+        "maintainability": 80.0
+      },
+      "total_score_100": 70.88
+    },
+    "P4": {
+      "hard_gates": {
+        "feasible_ge_95": true,
+        "e_geo_within_5_and_8_mm": false,
+        "t_gen_le_60s": true,
+        "all_passed": false
+      },
+      "group_scores": {
+        "spray_quality": 75.67,
+        "geometry": 62.07,
+        "robustness": 69.16,
+        "feasibility_cycle": 65.14,
+        "speed_setup": 94.59,
+        "maintainability": 60.0
+      },
+      "total_score_100": 70.72
+    },
+    "P3_P4": {
+      "hard_gates": {
+        "feasible_ge_95": true,
+        "e_geo_within_5_and_8_mm": false,
+        "t_gen_le_60s": true,
+        "all_passed": false
+      },
+      "group_scores": {
+        "spray_quality": 87.02,
+        "geometry": 65.64,
+        "robustness": 78.6,
+        "feasibility_cycle": 65.21,
+        "speed_setup": 93.68,
+        "maintainability": 65.0
+      },
+      "total_score_100": 76.67
+    }
+  },
+  "ranking": [
+    "P1",
+    "P3_P4",
+    "P3",
+    "P4"
+  ],
+  "winner": "P1",
+  "sensitivity_checks": [
+    {
+      "group": "spray_quality",
+      "delta": -0.1,
+      "winner": "P1",
+      "changed": false
+    },
+    {
+      "group": "spray_quality",
+      "delta": 0.1,
+      "winner": "P1",
+      "changed": false
+    },
+    {
+      "group": "geometry",
+      "delta": -0.1,
+      "winner": "P1",
+      "changed": false
+    },
+    {
+      "group": "geometry",
+      "delta": 0.1,
+      "winner": "P1",
+      "changed": false
+    },
+    {
+      "group": "robustness",
+      "delta": -0.1,
+      "winner": "P1",
+      "changed": false
+    },
+    {
+      "group": "robustness",
+      "delta": 0.1,
+      "winner": "P1",
+      "changed": false
+    },
+    {
+      "group": "feasibility_cycle",
+      "delta": -0.1,
+      "winner": "P1",
+      "changed": false
+    },
+    {
+      "group": "feasibility_cycle",
+      "delta": 0.1,
+      "winner": "P1",
+      "changed": false
+    },
+    {
+      "group": "speed_setup",
+      "delta": -0.1,
+      "winner": "P1",
+      "changed": false
+    },
+    {
+      "group": "speed_setup",
+      "delta": 0.1,
+      "winner": "P1",
+      "changed": false
+    },
+    {
+      "group": "maintainability",
+      "delta": -0.1,
+      "winner": "P1",
+      "changed": false
+    },
+    {
+      "group": "maintainability",
+      "delta": 0.1,
+      "winner": "P1",
+      "changed": false
+    }
+  ],
+  "rank_stable_under_10pct_shift": true,
+  "wilcoxon_tests": {
+    "P1_vs_P3": {
+      "e_geo_mean_mm": {
+        "statistic": 5.0,
+        "p_value": 0.01953125,
+        "significant_alpha_0_05": true
+      },
+      "e_t_rms_percent": {
+        "statistic": 0.0,
+        "p_value": 0.001953125,
+        "significant_alpha_0_05": true
+      }
+    },
+    "P1_vs_P4": {
+      "e_geo_mean_mm": {
+        "statistic": 0.0,
+        "p_value": 0.001953125,
+        "significant_alpha_0_05": true
+      },
+      "e_t_rms_percent": {
+        "statistic": 0.0,
+        "p_value": 0.001953125,
+        "significant_alpha_0_05": true
+      }
+    },
+    "P1_vs_P3_P4": {
+      "e_geo_mean_mm": {
+        "statistic": 27.0,
+        "p_value": 1.0,
+        "significant_alpha_0_05": false
+      },
+      "e_t_rms_percent": {
+        "statistic": 0.0,
+        "p_value": 0.001953125,
+        "significant_alpha_0_05": true
+      }
+    },
+    "P3_vs_P4": {
+      "e_geo_mean_mm": {
+        "statistic": 20.0,
+        "p_value": 0.4921875,
+        "significant_alpha_0_05": false
+      },
+      "e_t_rms_percent": {
+        "statistic": 0.0,
+        "p_value": 0.001953125,
+        "significant_alpha_0_05": true
+      }
+    },
+    "P3_vs_P3_P4": {
+      "e_geo_mean_mm": {
+        "statistic": 7.0,
+        "p_value": 0.037109375,
+        "significant_alpha_0_05": true
+      },
+      "e_t_rms_percent": {
+        "statistic": 1.0,
+        "p_value": 0.00390625,
+        "significant_alpha_0_05": true
+      }
+    },
+    "P4_vs_P3_P4": {
+      "e_geo_mean_mm": {
+        "statistic": 0.0,
+        "p_value": 0.001953125,
+        "significant_alpha_0_05": true
+      },
+      "e_t_rms_percent": {
+        "statistic": 0.0,
+        "p_value": 0.001953125,
+        "significant_alpha_0_05": true
+      }
+    }
+  }
+}

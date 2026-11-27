@@ -1,0 +1,22 @@
+{
+  "schema": "cr10a.full-pants-camera-outline.v1",
+  "created_at": "2026-10-29T04:38:28.839569+00:00",
+  "source_mesh": "/workspace/scratch/34a5bd4475e7/tmp/v2_install_test/dobot_cr10a/Assets/PointCloud/garment_3d.obj",
+  "source_mesh_sha256": "13e7e80442beff8ae5909d8f28dcc09a7b0117ecf2ee69f9689ddb9a4b1f82d9",
+  "scene": "/workspace/scratch/34a5bd4475e7/tmp/v2_install_test/dobot_cr10a/Assets/Scenes/SampleScene.unity",
+  "scene_sha256": "75e1080fec33766e68c932a0e2b3a1ac588865372746556633d95870146c7b6f",
+  "frame_id": "camera_zivid",
+  "unit": "mm",
+  "point_count": 905,
+  "unique_contour_samples": 904,
+  "path_closed_by_repeated_first_point": true,
+  "nominal_spacing_mm": 5.0,
+  "contour_perimeter_mm": 4520.335495461177,
+  "actual_closed_arc_length_mm": 4507.162823032711,
+  "normal_strategy": "fixed_camera_minus_Z_for_flat_2_5D_garment",
+  "camera_to_unity_global_transform_id": "unity_ef934cdfaac4",
+  "maximum_round_trip_error_mm": 1.1368683772161603e-13,
+  "provenance_note": "The isolated mesh is stored in Unity World metres from the captured cloud. Points are re-expressed in camera_zivid mm using the inverse audited scene mapping.",
+  "physical_robot_calibration": false,
+  "robot_execution_authorized": false
+}

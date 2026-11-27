@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Robot3T Studio — Điều khiển Phun 3D & Unity UDP</title>
+<style>
+  :root {
+    --bg: #F4F6F9;
+    --card: #FFFFFF;
+    --subtle: #EBF0F7;
+    --border: #CBD5E1;
+    --text: #111827;
+    --muted: #475569;
+    --navy: #0F2C59;
+    --navy-hover: #1E3A8A;
+    --orange: #EA580C;
+    --orange-hover: #C2410C;
+    --black: #111827;
+    --green: #0D7352;
+    --red: #DC2626;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  /* HEADER (Deep Navy) */
+  header {
+    background: var(--navy);
+    color: #FFFFFF;
+    height: 52px;
+    padding: 0 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 3px solid var(--orange);
+    flex-shrink: 0;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    font-size: 16px;
+    letter-spacing: 0.4px;
+  }
+  .brand-tag {
+    background: var(--orange);
+    color: #FFFFFF;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 700;
+  }
+  .header-pills {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+  }
+  .pill {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.22);
+    padding: 4px 10px;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+  }
+  .dot {
+    width: 8px; height: 8px; border-radius: 50%; background: #94A3B8;
+  }
+  .dot.ok { background: #22C55E; box-shadow: 0 0 6px #22C55E; }
+  .dot.warn { background: #FB923C; }
+
+  /* MAIN LAYOUT */
+  .main {
+    display: grid;
+    grid-template-columns: 1fr 390px;
+    flex: 1;
+    min-height: 0;
+  }
+
+  /* LEFT WORKSPACE */
+  .workspace {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding: 12px 14px;
+    gap: 10px;
+  }
+  .canvas-toolbar {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .tool-btn {
+    background: var(--subtle);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.12s ease;
+  }
+  .tool-btn:hover { border-color: var(--navy); background: #DDE6F2; }
+  .tool-btn.active { background: var(--orange); color: #FFFFFF; border-color: var(--orange); }
+  .tool-sep { width: 1px; height: 22px; background: var(--border); margin: 0 2px; }
+  .toolbar-label { font-size: 12px; color: var(--muted); font-weight: 600; }
+
+  .canvas-wrap {
+    flex: 1;
+    min-height: 0;
+    background: #1B2230;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  #studioCanvas {
+    max-width: 100%;
+    max-height: 100%;
+    cursor: crosshair;
+    display: block;
+  }
+  .canvas-hud {
+    position: absolute;
+    left: 12px;
+    top: 12px;
+    background: rgba(17, 24, 39, 0.86);
+    color: #FFFFFF;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    pointer-events: none;
+    border-left: 3px solid var(--orange);
+  }
+  .loading-mask {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 44, 89, 0.65);
+    color: #FFFFFF;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    font-weight: 700;
+    z-index: 20;
+  }
+  .loading-mask.show { display: flex; }
+
+  /* LIVE UNITY TELEMETRY FOOTER (Charcoal Black) */
+  .telemetry-bar {
+    background: var(--black);
+    color: #F8FAFC;
+    border-radius: 8px;
+    padding: 9px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 12px;
+    flex-wrap: wrap;
+  }
+  .tele-group { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .tele-item span { color: #94A3B8; font-weight: 500; margin-right: 4px; }
+  .tele-item strong { color: #FFFFFF; font-weight: 700; }
+  .tele-item strong.orange { color: #FB923C; }
+  .tele-actions { display: flex; gap: 6px; }
+  .tele-btn {
+    background: #1F2937;
+    color: #FFFFFF;
+    border: 1px solid #374151;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .tele-btn:hover { background: #374151; }
+  .tele-btn.primary { background: var(--orange); border-color: var(--orange); }
+  .tele-btn.primary:hover { background: var(--orange-hover); }
+
+  /* RIGHT CONTROL SIDEBAR (White-Gray Cards) */
+  .sidebar {
+    background: var(--bg);
+    border-left: 1px solid var(--border);
+    padding: 12px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .card-title {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--navy);
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--subtle);
+    padding-bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .row { display: flex; gap: 6px; align-items: center; }
+  .row > * { flex: 1; }
+  .row-fixed { display: flex; gap: 8px; align-items: center; justify-content: space-between; }
+  label.field-lbl { font-size: 12px; font-weight: 600; color: var(--muted); }
+  select, input[type="number"] {
+    width: 100%;
+    padding: 6px 8px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    background: #FFFFFF;
+    color: var(--text);
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+  .btn {
+    padding: 8px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: var(--subtle);
+    color: var(--text);
+    transition: all 0.12s;
+  }
+  .btn:hover { background: #DCE5F2; border-color: var(--navy); }
+  .btn-navy { background: var(--navy); color: #FFFFFF; border: none; }
+  .btn-navy:hover { background: var(--navy-hover); }
+  .btn-orange { background: var(--orange); color: #FFFFFF; border: none; }
+  .btn-orange:hover { background: var(--orange-hover); }
+  .btn-cta {
+    padding: 12px;
+    font-size: 13px;
+    letter-spacing: 0.3px;
+  }
+
+  .method-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 5px;
+  }
+  .method-pill {
+    padding: 7px 4px;
+    border-radius: 5px;
+    border: 1px solid var(--border);
+    background: var(--subtle);
+    color: var(--text);
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+  }
+  .method-pill.active {
+    background: var(--navy);
+    color: #FFFFFF;
+    border-color: var(--navy);
+  }
+  .orient-banner {
+    background: #FFF7ED;
+    border: 1px solid #FDBA74;
+    color: #C2410C;
+    padding: 6px 9px;
+    border-radius: 5px;
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+  .orient-banner.p1 {
+    background: #EFF6FF;
+    border-color: #93C5FD;
+    color: var(--navy);
+  }
+  .info-box {
+    background: var(--subtle);
+    border-radius: 5px;
+    padding: 7px 9px;
+    font-size: 12px;
+    color: var(--text);
+    line-height: 1.45;
+  }
+  .chip-row { display: flex; gap: 5px; }
+  .chip {
+    flex: 1;
+    padding: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    background: #FFFFFF;
+    color: var(--navy);
+    cursor: pointer;
+    text-align: center;
+  }
+  .chip:hover { background: var(--navy); color: #FFFFFF; }
+  .check-line {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text);
+    cursor: pointer;
+  }
+  .toast {
+    background: #111827;
+    color: #FFFFFF;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    line-height: 1.4;
+    border-left: 4px solid var(--orange);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <span>ROBOT3T STUDIO</span>
+    <span class="brand-tag">WEB + UNITY UDP</span>
+  </div>
+  <div class="header-pills">
+    <div class="pill"><span class="dot" id="dotYolo"></span><span id="lblYolo">YOLO-Pose: ...</span></div>
+    <div class="pill"><span class="dot" id="dotUnity"></span><span id="lblUnity">Unity UDP: Đang chờ</span></div>
+  </div>
+</header>
+
+<div class="main">
+  <!-- LEFT: INTERACTIVE 2D WORKSPACE -->
+  <div class="workspace">
+    <div class="canvas-toolbar">
+      <button class="tool-btn active" data-tool="spray" onclick="setTool('spray')">Vẽ đường phun</button>
+      <button class="tool-btn" data-tool="landmark" onclick="setTool('landmark')">Chỉnh 12 mốc</button>
+      <button class="tool-btn" data-tool="forbidden" onclick="setTool('forbidden')">Tô vùng cấm</button>
+      <button class="tool-btn" data-tool="erase" onclick="setTool('erase')">Tẩy vùng cấm</button>
+      <div class="tool-sep"></div>
+      <span class="toolbar-label">Cọ cấm:</span>
+      <input type="range" id="brushRadius" min="10" max="80" value="28" style="width:80px; accent-color:#EA580C;" />
+      <div class="tool-sep"></div>
+      <button class="tool-btn" onclick="undoLast()">Hoàn tác</button>
+      <button class="tool-btn" onclick="clearStrokes()">Xóa nét vàng</button>
+      <button class="tool-btn" onclick="clearForbidden()">Xóa vùng cấm</button>
+      <div class="tool-sep"></div>
+      <label class="check-line"><input type="checkbox" id="chkSkeleton" checked onchange="redraw()" /> Khung 12 mốc</label>
+      <label class="check-line"><input type="checkbox" id="chkContour" checked onchange="redraw()" /> Viền vải</label>
+    </div>
+
+    <div class="canvas-wrap">
+      <canvas id="studioCanvas"></canvas>
+      <div class="canvas-hud" id="canvasHud">Chọn mẫu quần hoặc bấm Chụp Zivid Thật để bắt đầu</div>
+      <div class="loading-mask" id="loadingMask">Đang xử lý AI & 3D...</div>
+    </div>
+
+    <!-- LIVE UNITY TELEMETRY & REMOTE CONTROL OVER UDP -->
+    <div class="telemetry-bar">
+      <div class="tele-group">
+        <div class="tele-item"><span>Unity:</span><strong id="teleSample">—</strong></div>
+        <div class="tele-item"><span>Waypoint:</span><strong id="teleWp">0 / 0</strong></div>
+        <div class="tele-item"><span>Góc nghiêng 3D:</span><strong class="orange" id="teleTilt">0.0°</strong></div>
+        <div class="tele-item"><span>TCP (mm):</span><strong id="teleTcp">—</strong></div>
+      </div>
+      <div class="tele-actions">
+        <button class="tele-btn primary" onclick="sendUnityCmd({cmd:'PLAY'})">Play</button>
+        <button class="tele-btn" onclick="sendUnityCmd({cmd:'PAUSE'})">Pause</button>
+        <button class="tele-btn" onclick="sendUnityCmd({cmd:'RESET'})">Reset</button>
+        <button class="tele-btn" onclick="sendUnityCmd({cmd:'HOME'})">Home</button>
+        <button class="tele-btn" onclick="sendUnityCmd({cmd:'CLEAR_PAINT'})">Xóa sơn</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT: CLEAN CONTROL SIDEBAR -->
+  <aside class="sidebar">
+    <!-- CARD 1: ZIVID & SAMPLE -->
+    <div class="card">
+      <div class="card-title">
+        <span>1. Camera Zivid & Mẫu Quần</span>
+        <span id="sizeBadge" style="color:var(--orange);">Size: —</span>
+      </div>
+      <div class="row">
+        <select id="sampleSelect"></select>
+        <button class="btn btn-navy" style="flex:0 0 72px;" onclick="loadSelectedSample()">Nạp</button>
+      </div>
+      <div class="row">
+        <button class="btn btn-orange" onclick="captureZivid(false, false)">Chụp Zivid Thật</button>
+        <button class="btn btn-navy" onclick="captureZivid(true, false)">Chụp Demo PLY</button>
+      </div>
+      <div class="row">
+        <button class="btn" onclick="recomputeYolo()">AI 12 mốc lại</button>
+        <button class="btn" onclick="saveLandmarks()">Lưu 12 mốc</button>
+      </div>
+      <div class="info-box" id="sampleInfo">Chưa nạp mẫu quần nào.</div>
+    </div>
+
+    <!-- CARD 2: TEMPLATE & METHOD -->
+    <div class="card">
+      <div class="card-title"><span>2. Mẫu Chuẩn & Phương Pháp</span></div>
+      <button class="btn btn-navy" onclick="saveTemplate()">LƯU NÉT VẼ LÀM MẪU CHUẨN</button>
+      <div class="info-box" id="templateInfo">Mẫu chuẩn: Chưa có</div>
+
+      <div class="method-grid">
+        <div class="method-pill" data-method="MANUAL" onclick="selectMethod('MANUAL')">Vẽ tay</div>
+        <div class="method-pill" data-method="P1" onclick="selectMethod('P1')">P1</div>
+        <div class="method-pill" data-method="P3" onclick="selectMethod('P3')">P3</div>
+        <div class="method-pill" data-method="P4" onclick="selectMethod('P4')">P4</div>
+        <div class="method-pill active" data-method="P3_P4" onclick="selectMethod('P3_P4')">P3+P4</div>
+      </div>
+
+      <div class="orient-banner" id="orientBanner">
+        P3+P4: Đầu súng 6-DOF vuông góc mặt quần 3D (θmax = 25°)
+      </div>
+
+      <label class="check-line">
+        <input type="checkbox" id="chkPreserveShape" checked />
+        Bảo toàn dáng chữ / Logo (chống méo, làm mượt)
+      </label>
+
+      <div class="row-fixed">
+        <label class="field-lbl">Bước lượt P1 (s, mm):</label>
+        <input type="number" id="inpP1Spacing" value="25" min="10" max="80" step="1" style="width:92px;" />
+      </div>
+
+      <button class="btn btn-navy" onclick="previewMethod()">XEM TRƯỚC PHƯƠNG PHÁP TRÊN QUẦN NÀY</button>
+    </div>
+
+    <!-- CARD 3: EXPORT & PUSH TO UNITY UDP -->
+    <div class="card">
+      <div class="card-title"><span>3. Xuất 3D & Gửi Unity (UDP)</span></div>
+      <div class="row-fixed">
+        <label class="field-lbl">Khoảng cách waypoint (mm):</label>
+        <input type="number" id="inpWpSpacing" value="8" min="2" max="50" step="1" style="width:92px;" />
+      </div>
+      <div class="row-fixed">
+        <label class="field-lbl">Khoảng cách súng d (mm):</label>
+        <input type="number" id="inpStandoff" value="80" min="0" max="200" step="5" style="width:92px;" />
+      </div>
+      <div class="chip-row">
+        <div class="chip" onclick="setStandoff(0)">d = 0 mm</div>
+        <div class="chip" onclick="setStandoff(80)">d = 80 mm</div>
+        <div class="chip" onclick="setStandoff(120)">d = 120 mm</div>
+      </div>
+      <label class="check-line">
+        <input type="checkbox" id="chkNormal6Dof" checked />
+        Xoay súng vuông góc mặt quần 3D (6-DOF)
+      </label>
+      <button class="btn btn-orange btn-cta" onclick="exportAndPushUnity()">XUẤT IK & GỬI SANG UNITY (UDP)</button>
+      <button class="btn btn-navy" onclick="captureZivid(false, true)">1 CHẠM: CHỤP ZIVID THẬT - TỰ PHUN</button>
+    </div>
+
+    <!-- CARD 4: UNITY REMOTE CONTROLS -->
+    <div class="card">
+      <div class="card-title"><span>4. Điều Khiển Unity Từ Xa (UDP)</span></div>
+      <div class="row">
+        <button class="btn" onclick="sendUnityCmd({cmd:'SHOWCASE', method:'P1'})">Mẫu P1</button>
+        <button class="btn" onclick="sendUnityCmd({cmd:'SHOWCASE', method:'P3'})">Mẫu P3</button>
+        <button class="btn" onclick="sendUnityCmd({cmd:'SHOWCASE', method:'P4'})">Mẫu P4</button>
+        <button class="btn" onclick="sendUnityCmd({cmd:'SHOWCASE', method:'P3_P4'})">P3+P4</button>
+      </div>
+      <div class="row">
+        <button class="btn" onclick="sendUnityCmd({cmd:'SET_MESH_MODE', mesh:false})">Hạt Point Cloud</button>
+        <button class="btn btn-navy" onclick="sendUnityCmd({cmd:'SET_MESH_MODE', mesh:true})">Mặt Mesh 3D</button>
+      </div>
+    </div>
+
+    <div class="toast" id="statusToast">Sẵn sàng. Đang kết nối máy chủ Robot3T...</div>
+  </aside>
+</div>
+
+<script>
+const canvas = document.getElementById('studioCanvas');
+const ctx = canvas.getContext('2d');
+
+let state = {
+  tool: 'spray',
+  method: 'P3_P4',
+  sample: null,
+  img: null,
+  strokes: [],          // Array of [[u,v], ...]
+  forbidden: [],        // Array of {points: [[u,v], ...], r: number}
+  history: [],          // Undo stack
+  drawing: false,
+  activeStroke: null,
+  activeForb: null,
+  dragLandmark: null,
+};
+
+const LM_COLORS = {
+  crotch: '#EF4444',
+  waist: '#38BDF8',
+  left: '#22C55E',
+  right: '#F97316',
+};
+
+function lmColor(name) {
+  if (name === 'crotch') return LM_COLORS.crotch;
+  if (name.includes('waist')) return LM_COLORS.waist;
+  if (name.includes('left')) return LM_COLORS.left;
+  return LM_COLORS.right;
+}
+
+function setLoading(show, text = 'Đang xử lý AI & 3D...') {
+  const el = document.getElementById('loadingMask');
+  el.textContent = text;
+  el.classList.toggle('show', show);
+}
+
+function setToast(msg) {
+  document.getElementById('statusToast').textContent = msg;
+}
+
+function setTool(t) {
+  state.tool = t;
+  document.querySelectorAll('.tool-btn[data-tool]').forEach(b => {
+    b.classList.toggle('active', b.dataset.tool === t);
+  });
+  canvas.style.cursor = t === 'landmark' ? 'grab' : 'crosshair';
+}
+
+function setStandoff(mm) {
+  document.getElementById('inpStandoff').value = mm;
+}
+
+function selectMethod(m) {
+  state.method = m;
+  document.querySelectorAll('.method-pill').forEach(p => {
+    p.classList.toggle('active', p.dataset.method === m);
+  });
+  const chk = document.getElementById('chkNormal6Dof');
+  const banner = document.getElementById('orientBanner');
+  if (m === 'P1') {
+    chk.checked = false;
+    banner.classList.add('p1');
+    banner.textContent = 'P1 (2.5D): Zigzag đều bước, đầu súng LUÔN vuông góc mặt sàn (0°)';
+  } else {
+    chk.checked = true;
+    banner.classList.remove('p1');
+    banner.textContent = `${m} (6-DOF): Đầu súng tự nghiêng vuông góc mặt quần 3D (θmax = 25°)`;
+  }
+}
+
+async function api(path, body = null) {
+  const opt = body === null
+    ? { method: 'GET' }
+    : { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) };
+  const res = await fetch(path, opt);
+  const data = await res.json();
+  if (!res.ok || data.ok === false) {
+    throw new Error(data.error || `HTTP ${res.status}`);
+  }
+  return data;
+}
+
+function applySampleData(sample) {
+  state.sample = sample;
+  if (!sample || !sample.loaded) return;
+  canvas.width = sample.width;
+  canvas.height = sample.height;
+
+  const size = sample.size || {};
+  const meas = size.measurements || size;
+  const cal = size.calibration || {};
+  const labels = cal.labels || ['M', 'L', 'XL'];
+  const th = cal.decision_thresholds || [];
+  const scoreVal = typeof size.relative_size_score === 'number' ? size.relative_size_score.toFixed(3) : '—';
+  const threshLine = th.length >= 2
+    ? `Ngưỡng: ${labels[0]} &lt; <strong>${th[0].toFixed(3)}</strong> ≤ ${labels[1]} &lt; <strong>${th[1].toFixed(3)}</strong> ≤ ${labels[2]}`
+    : '';
+  const calNote = cal.sample_count
+    ? `Hiệu chuẩn K-Means từ ${cal.sample_count} mẫu (Cạp TB ${(cal.waist_median_mm || 0).toFixed(0)} mm, Ống TB ${(cal.leg_median_mm || 0).toFixed(0)} mm)`
+    : '';
+  document.getElementById('sizeBadge').textContent = `Size: ${size.size || '—'} (${scoreVal})`;
+  document.getElementById('sampleInfo').innerHTML =
+    `<strong>${sample.sample_id}</strong> (${sample.width}×${sample.height}) | ${sample.annotation_source || '—'}<br>` +
+    `Phân loại cỡ: <strong style="color:var(--orange); font-size:13px;">SIZE ${size.size || '—'}</strong> (Điểm: <strong>${scoreVal}</strong>)<br>` +
+    `Rộng cạp: <strong>${(meas.waist_width_mm || 0).toFixed(1)} mm</strong> | Dài ống TB: <strong>${(meas.mean_leg_length_mm || 0).toFixed(1)} mm</strong><br>` +
+    `Gấu trái/phải: ${(meas.left_cuff_width_mm || 0).toFixed(1)} / ${(meas.right_cuff_width_mm || 0).toFixed(1)} mm<br>` +
+    (threshLine ? `${threshLine}<br>` : '') +
+    (calNote ? `<span style="color:var(--muted); font-size:11px;">${calNote}</span>` : '');
+  document.getElementById('canvasHud').textContent =
+    `${sample.sample_id}  |  ${sample.annotation_source}  |  Size ${size.size || '—'}`;
+
+  const img = new Image();
+  img.onload = () => { state.img = img; redraw(); };
+  img.src = `/api/sample/image?v=${sample.image_version}_${Date.now()}`;
+}
+
+function redraw() {
+  if (!state.sample) return;
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  if (state.img) ctx.drawImage(state.img, 0, 0, canvas.width, canvas.height);
+
+  // Mask contour
+  if (document.getElementById('chkContour').checked && state.sample.contour_uv && state.sample.contour_uv.length > 2) {
+    ctx.save();
+    ctx.strokeStyle = 'rgba(255,255,255,0.92)';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    state.sample.contour_uv.forEach((pt, i) => i === 0 ? ctx.moveTo(pt[0], pt[1]) : ctx.lineTo(pt[0], pt[1]));
+    ctx.closePath();
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // Forbidden red zones
+  if (state.forbidden.length) {
+    ctx.save();
+    ctx.strokeStyle = 'rgba(220, 38, 38, 0.48)';
+    ctx.fillStyle = 'rgba(220, 38, 38, 0.48)';
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    for (const f of state.forbidden) {
+      if (!f.points || !f.points.length) continue;
+      if (f.points.length === 1) {
+        ctx.beginPath();
+        ctx.arc(f.points[0][0], f.points[0][1], f.r, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        ctx.lineWidth = f.r * 2;
+        ctx.beginPath();
+        f.points.forEach((p, i) => i === 0 ? ctx.moveTo(p[0], p[1]) : ctx.lineTo(p[0], p[1]));
+        ctx.stroke();
+      }
+    }
+    ctx.restore();
+  }
+
+  // Spray strokes (bright yellow with dark outline for visibility)
+  if (state.strokes.length) {
+    ctx.save();
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    for (const s of state.strokes) {
+      if (s.length < 2) continue;
+      ctx.strokeStyle = 'rgba(17,24,39,0.75)';
+      ctx.lineWidth = 8;
+      ctx.beginPath();
+      s.forEach((p, i) => i === 0 ? ctx.moveTo(p[0], p[1]) : ctx.lineTo(p[0], p[1]));
+      ctx.stroke();
+
+      ctx.strokeStyle = '#FACC15';
+      ctx.lineWidth = 4.5;
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  // 12 Landmarks & skeleton
+  if (document.getElementById('chkSkeleton').checked && state.sample.landmarks) {
+    const lms = state.sample.landmarks;
+    ctx.save();
+    ctx.strokeStyle = 'rgba(56, 189, 248, 0.85)';
+    ctx.lineWidth = 3;
+    for (const [a, b] of (state.sample.skeleton_edges || [])) {
+      if (lms[a] && lms[b]) {
+        ctx.beginPath();
+        ctx.moveTo(lms[a].pixel_u, lms[a].pixel_v);
+        ctx.lineTo(lms[b].pixel_u, lms[b].pixel_v);
+        ctx.stroke();
+      }
+    }
+    ctx.font = 'bold 16px Segoe UI';
+    for (const [name, d] of Object.entries(lms)) {
+      const x = d.pixel_u, y = d.pixel_v;
+      ctx.fillStyle = lmColor(name);
+      ctx.strokeStyle = '#111827';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.arc(x, y, state.dragLandmark === name ? 13 : 9, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillText(name, x + 12, y - 6);
+    }
+    ctx.restore();
+  }
+}
+
+function canvasUV(evt) {
+  const rect = canvas.getBoundingClientRect();
+  const u = (evt.clientX - rect.left) * (canvas.width / rect.width);
+  const v = (evt.clientY - rect.top) * (canvas.height / rect.height);
+  return [Math.max(0, Math.min(canvas.width - 1, u)), Math.max(0, Math.min(canvas.height - 1, v))];
+}
+
+function findNearestLandmark(u, v) {
+  if (!state.sample || !state.sample.landmarks) return null;
+  let best = null, bestD = 32;
+  for (const [name, d] of Object.entries(state.sample.landmarks)) {
+    const dist = Math.hypot(d.pixel_u - u, d.pixel_v - v);
+    if (dist < bestD) { bestD = dist; best = name; }
+  }
+  return best;
+}
+
+canvas.addEventListener('pointerdown', (e) => {
+  if (!state.sample) return;
+  canvas.setPointerCapture(e.pointerId);
+  const [u, v] = canvasUV(e);
+  if (state.tool === 'landmark') {
+    state.dragLandmark = findNearestLandmark(u, v);
+    redraw();
+    return;
+  }
+  state.drawing = true;
+  if (state.tool === 'spray') {
+    state.activeStroke = [[u, v]];
+    state.strokes.push(state.activeStroke);
+    state.history.push('spray');
+  } else if (state.tool === 'forbidden') {
+    const r = Number(document.getElementById('brushRadius').value) || 28;
+    state.activeForb = { points: [[u, v]], r };
+    state.forbidden.push(state.activeForb);
+    state.history.push('forbidden');
+  } else if (state.tool === 'erase') {
+    eraseForbiddenAt(u, v);
+  }
+  redraw();
+});
+
+canvas.addEventListener('pointermove', (e) => {
+  if (!state.sample) return;
+  const [u, v] = canvasUV(e);
+  if (state.tool === 'landmark' && state.dragLandmark) {
+    state.sample.landmarks[state.dragLandmark].pixel_u = Math.round(u);
+    state.sample.landmarks[state.dragLandmark].pixel_v = Math.round(v);
+    redraw();
+    return;
+  }
+  if (!state.drawing) return;
+  if (state.tool === 'spray' && state.activeStroke) {
+    const last = state.activeStroke[state.activeStroke.length - 1];
+    if (Math.hypot(u - last[0], v - last[1]) >= 4) state.activeStroke.push([u, v]);
+  } else if (state.tool === 'forbidden' && state.activeForb) {
+    const last = state.activeForb.points[state.activeForb.points.length - 1];
+    if (Math.hypot(u - last[0], v - last[1]) >= 5) state.activeForb.points.push([u, v]);
+  } else if (state.tool === 'erase') {
+    eraseForbiddenAt(u, v);
+  }
+  redraw();
+});
+
+canvas.addEventListener('pointerup', async () => {
+  if (state.tool === 'landmark' && state.dragLandmark) {
+    const name = state.dragLandmark;
+    const d = state.sample.landmarks[name];
+    state.dragLandmark = null;
+    try {
+      const res = await api('/api/sample/landmarks', {
+        landmarks: { [name]: [d.pixel_u, d.pixel_v] },
+        save: false,
+      });
+      state.sample = res.sample;
+      setToast(`Đã cập nhật mốc 3D: ${name} (${d.pixel_u}, ${d.pixel_v})`);
+      redraw();
+    } catch (err) { setToast(`Lỗi cập nhật mốc: ${err.message}`); }
+    return;
+  }
+  state.drawing = false;
+  state.activeStroke = null;
+  state.activeForb = null;
+});
+
+function eraseForbiddenAt(u, v) {
+  const r = (Number(document.getElementById('brushRadius').value) || 28) * 1.2;
+  state.forbidden = state.forbidden.filter(f =>
+    !f.points.some(p => Math.hypot(p[0] - u, p[1] - v) <= r + f.r * 0.5)
+  );
+}
+
+function undoLast() {
+  const last = state.history.pop();
+  if (last === 'spray') state.strokes.pop();
+  else if (last === 'forbidden') state.forbidden.pop();
+  redraw();
+}
+function clearStrokes() { state.strokes = []; redraw(); }
+function clearForbidden() { state.forbidden = []; redraw(); }
+
+async function refreshSamples(selectId = null) {
+  const res = await api('/api/samples');
+  const sel = document.getElementById('sampleSelect');
+  const cur = selectId || sel.value;
+  sel.innerHTML = '';
+  for (const s of res.samples) {
+    const opt = document.createElement('option');
+    opt.value = s.sample_id;
+    opt.textContent = `[${s.group}] ${s.sample_id}`;
+    sel.appendChild(opt);
+  }
+  if (cur && [...sel.options].some(o => o.value === cur)) sel.value = cur;
+}
+
+async function loadSelectedSample() {
+  const sampleId = document.getElementById('sampleSelect').value;
+  if (!sampleId) return;
+  setLoading(true, `Đang nạp ${sampleId} + AI 12 mốc...`);
+  try {
+    const res = await api('/api/sample/load', { sample_id: sampleId });
+    state.strokes = [];
+    state.forbidden = [];
+    applySampleData(res.sample);
+    setToast(`Đã nạp ${sampleId} (${res.sample.annotation_source}).`);
+  } catch (err) {
+    setToast(`Lỗi nạp mẫu: ${err.message}`);
+  } finally { setLoading(false); }
+}
+
+async function recomputeYolo() {
+  if (!state.sample) return;
+  setLoading(true, 'Đang chạy lại AI YOLO-Pose 12 mốc...');
+  try {
+    const res = await api('/api/sample/landmarks', { recompute_yolo: true });
+    applySampleData(res.sample);
+    setToast(`Đã nhận diện lại 12 mốc: ${res.sample.annotation_source}`);
+  } catch (err) { setToast(`Lỗi AI: ${err.message}`); }
+  finally { setLoading(false); }
+}
+
+async function saveLandmarks() {
+  if (!state.sample) return;
+  try {
+    const res = await api('/api/sample/landmarks', { landmarks: {}, save: true });
+    setToast(`Đã lưu nhãn 12 mốc vào ${res.sample.saved_dir}`);
+  } catch (err) { setToast(`Lỗi lưu mốc: ${err.message}`); }
+}
+
+async function captureZivid(demo, autoUnity) {
+  const msg = demo
+    ? 'Đang lấy mẫu Demo PLY + chạy AI YOLO-Pose 12 mốc...'
+    : (autoUnity ? 'Đang chụp Zivid 2 M70 thật → AI → P3+P4 → Gửi Unity UDP...' : 'Đang chụp HDR từ camera Zivid 2 M70 thật...');
+  setLoading(true, msg);
+  try {
+    const res = await api('/api/zivid/capture', {
+      simulate_if_missing: demo,
+      auto_send_unity: autoUnity,
+      method: state.method === 'MANUAL' ? 'P3_P4' : state.method,
+      standoff_mm: Number(document.getElementById('inpStandoff').value) || 0,
+    });
+    await refreshSamples(res.sample.sample_id);
+    state.strokes = (res.export && res.export.strokes) ? res.export.strokes : [];
+    state.forbidden = [];
+    applySampleData(res.sample);
+    setToast(res.export ? res.export.message : res.capture.message);
+  } catch (err) {
+    setToast(`Lỗi Zivid: ${err.message}`);
+  } finally { setLoading(false); }
+}
+
+async function saveTemplate() {
+  if (!state.strokes.length) { setToast('Hãy vẽ ít nhất 1 nét màu vàng trước khi lưu Mẫu chuẩn!'); return; }
+  setLoading(true, 'Đang lưu Mẫu chuẩn độ mịn cao...');
+  try {
+    const res = await api('/api/template/save', {
+      strokes: state.strokes,
+      forbidden_circles: state.forbidden,
+      spacing_mm: 3.0,
+    });
+    updateTemplateUI(res.template);
+    setToast(res.message);
+  } catch (err) { setToast(`Lỗi lưu mẫu chuẩn: ${err.message}`); }
+  finally { setLoading(false); }
+}
+
+function updateTemplateUI(tpl) {
+  const el = document.getElementById('templateInfo');
+  if (tpl && tpl.exists) {
+    el.innerHTML = `Mẫu chuẩn: <strong>${tpl.source_sample_id}</strong> (${tpl.point_count} điểm, ${tpl.segment_count} đoạn)`;
+  } else {
+    el.textContent = 'Mẫu chuẩn: Chưa có (hãy vẽ nét vàng rồi bấm Lưu ở trên).';
+  }
+}
+
+function buildPlanBody() {
+  const use6dof = document.getElementById('chkNormal6Dof').checked;
+  return {
+    method: state.method,
+    strokes: state.strokes,
+    forbidden_circles: state.forbidden,
+    p1_spacing_mm: Number(document.getElementById('inpP1Spacing').value) || 25,
+    waypoint_spacing_mm: Number(document.getElementById('inpWpSpacing').value) || 8,
+    standoff_mm: Number(document.getElementById('inpStandoff').value) || 0,
+    preserve_shape: document.getElementById('chkPreserveShape').checked,
+    orientation_mode: use6dof ? 'normal_clamped' : 'fixed_down',
+    auto_play: true,
+  };
+}
+
+async function previewMethod() {
+  if (!state.sample) return;
+  if (state.method === 'MANUAL') { setToast('Đang hiển thị đúng nét vẽ tay hiện tại.'); return; }
+  setLoading(true, `Đang tính quỹ đạo [${state.method}] trên ${state.sample.sample_id}...`);
+  try {
+    const res = await api('/api/plan/preview', buildPlanBody());
+    state.strokes = res.strokes || [];
+    redraw();
+    const rmseStr = res.registration_rmse_mm > 0 ? ` | RMSE 3D: ${res.registration_rmse_mm.toFixed(1)} mm` : '';
+    setToast(`Xem trước [${res.method}]: ${res.point_count} điểm, ${res.segment_count} đoạn${rmseStr}.`);
+  } catch (err) { setToast(`Lỗi tạo quỹ đạo: ${err.message}`); }
+  finally { setLoading(false); }
+}
+
+async function exportAndPushUnity() {
+  if (!state.sample) return;
+  setLoading(true, `Đang giải IK 6-DOF & đẩy quỹ đạo [${state.method}] sang Unity qua UDP...`);
+  try {
+    const res = await api('/api/plan/export_unity', buildPlanBody());
+    if (res.strokes && res.strokes.length) { state.strokes = res.strokes; redraw(); }
+    setToast(res.message);
+  } catch (err) { setToast(`Lỗi xuất Unity: ${err.message}`); }
+  finally { setLoading(false); }
+}
+
+async function sendUnityCmd(payload) {
+  try {
+    await api('/api/unity/command', payload);
+    setToast(`Đã gửi lệnh UDP sang Unity: ${payload.cmd}`);
+  } catch (err) { setToast(`Lỗi gửi UDP: ${err.message}`); }
+}
+
+async function pollStatus() {
+  try {
+    const st = await api('/api/status');
+    const yoloReady = (st.yolo_status || '').startsWith('ready');
+    document.getElementById('dotYolo').className = 'dot ' + (yoloReady ? 'ok' : 'warn');
+    document.getElementById('lblYolo').textContent = `YOLO-Pose: ${st.yolo_status}`;
+
+    updateTemplateUI(st.template);
+
+    const u = st.unity || {};
+    const online = !!u.connected;
+    document.getElementById('dotUnity').className = 'dot ' + (online ? 'ok' : '');
+    document.getElementById('lblUnity').textContent = online ? 'Unity UDP: Đã kết nối' : 'Unity UDP: Chưa bật';
+
+    if (online) {
+      document.getElementById('teleSample').textContent = u.sample_id || '—';
+      document.getElementById('teleWp').textContent = `${u.waypoint || 0} / ${u.total_waypoints || 0}`;
+      document.getElementById('teleTilt').textContent = `${(u.gun_tilt_deg || 0).toFixed(1)}°`;
+      if (Array.isArray(u.tcp_mm) && u.tcp_mm.length === 3) {
+        document.getElementById('teleTcp').textContent =
+          `${u.tcp_mm[0].toFixed(0)}, ${u.tcp_mm[1].toFixed(0)}, ${u.tcp_mm[2].toFixed(0)}`;
+      }
+    }
+  } catch (_) {}
+}
+
+async function init() {
+  selectMethod('P3_P4');
+  await refreshSamples();
+  await pollStatus();
+  const sel = document.getElementById('sampleSelect');
+  if (sel.options.length > 0 && (!state.sample || !state.sample.loaded)) {
+    await loadSelectedSample();
+  }
+  setInterval(pollStatus, 500);
+}
+
+init();
+</script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+# Python environments & caches
+.venv*/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Raw 3D point cloud datasets & Zivid live captures (too large for GitHub)
+dataset/
+*.ply
+*.zdf
+landmarks_3d/datasets/
+
+# Large PNG overlays & training batch dumps (keep JSON labels & best.pt)
+output_landmarks/gui_labels/**/*.png
+output_landmarks/gui_labels/*.png
+output_landmarks/*.png
+landmarks_3d/runs/**/test_evaluation/overlays/
+landmarks_3d/runs/**/train_batch*.jpg
+landmarks_3d/runs/**/val_batch*.jpg
+landmarks_3d/runs/**/weights/last.pt
+landmarks_3d/runs/**/weights/epoch*.pt
+landmarks_3d/runs/**/p1_p3_test_*/
+
+# Ephemeral per-run spray exports & legacy scratch outputs
+output_spray_plans/zivid_live/
+output_spray_plans/pcl_*/
+output_spray_plans/zivid_live_*/
+output_spray_plans/latest_unity_run.json
+output_spray_plans/latest_unity_trace.txt
+output_spray_plans/saved_drawn_template.json
+output_detection/
+output_drawing/
+output_seams/
+output_test/
+ai_src/
+
+# Unity generated caches, crash recovery & unused backups
+Library/
+UserSettings/
+dobot_cr10a/Library/
+dobot_cr10a/Temp/
+dobot_cr10a/Obj/
+dobot_cr10a/obj/
+dobot_cr10a/Logs/
+dobot_cr10a/UserSettings/
+dobot_cr10a/MemoryCaptures/
+dobot_cr10a/Assets/_Recovery/
+dobot_cr10a/Assets/PointCloud/*.obj
+dobot_cr10a/Backup_2611_Unused/
+dobot_cr10a/.vscode/
+dobot_cr10a/*.csproj
+dobot_cr10a/*.sln
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+# OS & local IDE noise
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak

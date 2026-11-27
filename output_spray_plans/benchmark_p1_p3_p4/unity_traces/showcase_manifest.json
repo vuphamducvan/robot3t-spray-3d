@@ -1,0 +1,11 @@
+{
+  "schema": "robot3t-unity-showcase-v1",
+  "sample_id": "pcl_257",
+  "source_ply": "D:\\INTERN\\Robot3T\\dataset\\_3D\\pcl_257.ply",
+  "standoff_mm": 120.0,
+  "max_tilt_deg": 25.0,
+  "p1_csv": "D:\\Download\\robot3t_phun-main\\robot3t_phun-main\\output_spray_plans\\benchmark_p1_p3_p4\\unity_traces\\P1_pcl_257_trace.csv",
+  "p3_csv": "D:\\Download\\robot3t_phun-main\\robot3t_phun-main\\output_spray_plans\\benchmark_p1_p3_p4\\unity_traces\\P3_pcl_257_trace.csv",
+  "p4_csv": "D:\\Download\\robot3t_phun-main\\robot3t_phun-main\\output_spray_plans\\benchmark_p1_p3_p4\\unity_traces\\P4_pcl_257_trace.csv",
+  "p3_p4_csv": "D:\\Download\\robot3t_phun-main\\robot3t_phun-main\\output_spray_plans\\benchmark_p1_p3_p4\\unity_traces\\P3_P4_pcl_257_trace.csv"
+}

@@ -1,0 +1,282 @@
+{
+  "schema": "robot3t-pants-landmarks-p3-v1",
+  "source_ply": "D:\\INTERN\\Robot3T\\dataset\\_3D\\pcl_260.ply",
+  "annotation_source": "human_review_gui",
+  "previous_annotation_source": "yolo_pose_prelabel",
+  "review_status": "human_reviewed",
+  "review_required": false,
+  "reviewed_utc": "2026-11-10T00:13:03.147064+00:00",
+  "plane_equation": {
+    "a": 0.036900121718645096,
+    "b": -0.005665141623467207,
+    "c": 1662.5333251953125,
+    "normal": [
+      -0.0368744358420372,
+      0.005661198403686285,
+      0.999303936958313
+    ]
+  },
+  "landmarks_count": 12,
+  "landmark_order": [
+    "waist_left",
+    "waist_center",
+    "waist_right",
+    "crotch",
+    "thigh_left",
+    "thigh_right",
+    "knee_left",
+    "knee_right",
+    "cuff_left_outer",
+    "cuff_left_inner",
+    "cuff_right_inner",
+    "cuff_right_outer"
+  ],
+  "landmarks": {
+    "waist_left": {
+      "pixel_u": 1315,
+      "pixel_v": 208,
+      "coord_3d_mm": [
+        312.92999267578125,
+        -306.8900146484375,
+        1589.25
+      ],
+      "height_above_table_mm": 86.55999755859375,
+      "normal_vector": [
+        -0.10286920517683029,
+        -0.7358041405677795,
+        -0.669335663318634
+      ]
+    },
+    "waist_center": {
+      "pixel_u": 1299,
+      "pixel_v": 418,
+      "coord_3d_mm": [
+        313.4800109863281,
+        -126.94999694824219,
+        1667.1600341796875
+      ],
+      "height_above_table_mm": 7.659999847412109,
+      "normal_vector": [
+        0.2047918289899826,
+        0.02464888244867325,
+        -0.978495180606842
+      ]
+    },
+    "waist_right": {
+      "pixel_u": 1328,
+      "pixel_v": 552,
+      "coord_3d_mm": [
+        327.5,
+        -1.0399999618530273,
+        1602.0799560546875
+      ],
+      "height_above_table_mm": 72.54000091552734,
+      "normal_vector": [
+        0.2726740837097168,
+        0.6834424138069153,
+        -0.6771671175956726
+      ]
+    },
+    "crotch": {
+      "pixel_u": 961,
+      "pixel_v": 406,
+      "coord_3d_mm": [
+        -3.616,
+        -131.048,
+        1584.018
+      ],
+      "height_above_table_mm": 79.278,
+      "normal_vector": [
+        -0.535692,
+        0.208052,
+        -0.818382
+      ]
+    },
+    "thigh_left": {
+      "pixel_u": 1025,
+      "pixel_v": 285,
+      "coord_3d_mm": [
+        53.232,
+        -238.069,
+        1578.958
+      ],
+      "height_above_table_mm": 86.914,
+      "normal_vector": [
+        0.209729,
+        0.750767,
+        -0.626389
+      ]
+    },
+    "thigh_right": {
+      "pixel_u": 1026,
+      "pixel_v": 547,
+      "coord_3d_mm": [
+        53.294,
+        -5.405,
+        1557.794
+      ],
+      "height_above_table_mm": 106.913,
+      "normal_vector": [
+        -0.230152,
+        0.102707,
+        -0.96772
+      ]
+    },
+    "knee_left": {
+      "pixel_u": 720,
+      "pixel_v": 333,
+      "coord_3d_mm": [
+        -215.86000061035156,
+        -194.14999389648438,
+        1563.5
+      ],
+      "height_above_table_mm": 92.16999816894531,
+      "normal_vector": [
+        0.01952436752617359,
+        -0.3902948498725891,
+        -0.920482873916626
+      ]
+    },
+    "knee_right": {
+      "pixel_u": 734,
+      "pixel_v": 603,
+      "coord_3d_mm": [
+        -204.27000427246094,
+        43.959999084472656,
+        1569.2900390625
+      ],
+      "height_above_table_mm": 85.45999908447266,
+      "normal_vector": [
+        -0.30533722043037415,
+        0.5031797289848328,
+        -0.8084425330162048
+      ]
+    },
+    "cuff_left_outer": {
+      "pixel_u": 272,
+      "pixel_v": 268,
+      "coord_3d_mm": [
+        -648.822,
+        -268.534,
+        1643.821
+      ],
+      "height_above_table_mm": -2.972,
+      "normal_vector": [
+        -0.040155,
+        -0.95431,
+        -0.296107
+      ]
+    },
+    "cuff_left_inner": {
+      "pixel_u": 274,
+      "pixel_v": 413,
+      "coord_3d_mm": [
+        -625.2100219726562,
+        -127.30999755859375,
+        1589.3199462890625
+      ],
+      "height_above_table_mm": 50.86000061035156,
+      "normal_vector": [
+        0.1814713180065155,
+        0.9189338088035583,
+        -0.35018396377563477
+      ]
+    },
+    "cuff_right_inner": {
+      "pixel_u": 262,
+      "pixel_v": 550,
+      "coord_3d_mm": [
+        -639.239990234375,
+        -3.3299999237060547,
+        1593.93994140625
+      ],
+      "height_above_table_mm": 45.029998779296875,
+      "normal_vector": [
+        -0.030607927590608597,
+        -0.9890568852424622,
+        -0.1443248987197876
+      ]
+    },
+    "cuff_right_outer": {
+      "pixel_u": 258,
+      "pixel_v": 698,
+      "coord_3d_mm": [
+        -640.0499877929688,
+        130.67999267578125,
+        1587.3399658203125
+      ],
+      "height_above_table_mm": 50.83000183105469,
+      "normal_vector": [
+        -0.30752119421958923,
+        0.8485062718391418,
+        -0.4306598901748657
+      ]
+    }
+  },
+  "skeleton_edges": [
+    [
+      "waist_left",
+      "waist_center"
+    ],
+    [
+      "waist_center",
+      "waist_right"
+    ],
+    [
+      "waist_left",
+      "crotch"
+    ],
+    [
+      "waist_right",
+      "crotch"
+    ],
+    [
+      "crotch",
+      "thigh_left"
+    ],
+    [
+      "crotch",
+      "thigh_right"
+    ],
+    [
+      "thigh_left",
+      "knee_left"
+    ],
+    [
+      "thigh_right",
+      "knee_right"
+    ],
+    [
+      "knee_left",
+      "cuff_left_outer"
+    ],
+    [
+      "knee_left",
+      "cuff_left_inner"
+    ],
+    [
+      "knee_right",
+      "cuff_right_outer"
+    ],
+    [
+      "knee_right",
+      "cuff_right_inner"
+    ],
+    [
+      "cuff_left_outer",
+      "cuff_left_inner"
+    ],
+    [
+      "cuff_right_inner",
+      "cuff_right_outer"
+    ],
+    [
+      "waist_left",
+      "thigh_left"
+    ],
+    [
+      "waist_right",
+      "thigh_right"
+    ]
+  ]
+}

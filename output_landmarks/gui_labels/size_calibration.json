@@ -1,0 +1,22 @@
+{
+  "schema": "robot3t-relative-pants-size-v1",
+  "labels": [
+    "M",
+    "L",
+    "XL"
+  ],
+  "sample_count": 203,
+  "source": "reviewed_landmark_dataset",
+  "waist_median_mm": 321.1540100123304,
+  "leg_median_mm": 643.6413361916193,
+  "cluster_centers": [
+    0.9226272967446927,
+    0.9958559220530078,
+    1.0699843630488355
+  ],
+  "decision_thresholds": [
+    0.9592416093988503,
+    1.0329201425509216
+  ],
+  "score_formula": "0.70*(waist/median_waist)+0.30*(mean_leg/median_leg)"
+}

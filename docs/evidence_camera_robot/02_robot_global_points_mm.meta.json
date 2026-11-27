@@ -1,0 +1,21 @@
+{
+  "schema": "cr10a.camera-coordinates.v1",
+  "created_at": "2026-10-29T04:38:28.925043+00:00",
+  "source_frame": "camera_zivid",
+  "target_frame": "unity_robot_global",
+  "unit": "mm",
+  "scope": "unity_scene_only",
+  "transform_id": "unity_ef934cdfaac4",
+  "source_csv_sha256": "b2fd51ed1ab6104aeba40690ba729db4dcaf6bd82cf38262b2265db6552c96b7",
+  "transform_sha256": "52867a1a6aec8ac59e7c693a3509cfb1913b90d9f0655cf69d9cfb68b631398d",
+  "output_csv_sha256": "688001cd5a545d3ce96eaf8a48e07c759ec5de50093f7a765d65ac977058e80f",
+  "point_count": 905,
+  "normal_columns": true,
+  "point_role": "surface_point_no_tool_offset",
+  "maximum_adjacent_length_change_mm": 4.662936703425657e-13,
+  "dropped_camera_fields": [
+    "path_closed"
+  ],
+  "notes": "Camera quaternions and pen_top fields are not copied into the target frame. distance_mm is the source progress label; arc_length_mm is recomputed.",
+  "robot_execution_authorized": false
+}

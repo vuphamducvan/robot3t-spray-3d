@@ -1,0 +1,94 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Train Robot3T Pose 250",
+      "type": "process",
+      "command": "${workspaceFolder}\\.venv_garment\\Scripts\\python.exe",
+      "args": [
+        "${workspaceFolder}\\landmarks_3d\\train_pose.py",
+        "--data",
+        "${workspaceFolder}\\landmarks_3d\\datasets\\pants_pose_250\\pants_pose_12.yaml",
+        "--model",
+        "${workspaceFolder}\\yolo26n-pose.pt",
+        "--epochs",
+        "120",
+        "--imgsz",
+        "640",
+        "--batch",
+        "4",
+        "--device",
+        "0",
+        "--workers",
+        "2",
+        "--project",
+        "${workspaceFolder}\\landmarks_3d\\runs",
+        "--name",
+        "pants_landmarks_yolo26n_pose_250",
+        "--patience",
+        "30"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": true,
+        "panel": "dedicated",
+        "showReuseMessage": true,
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Open Landmark + Spray Planner",
+      "type": "process",
+      "command": "${workspaceFolder}\\.venv_garment\\Scripts\\python.exe",
+      "args": [
+        "${workspaceFolder}\\landmarks_3d\\landmark_gui.py",
+        "--ply-dir",
+        "D:\\INTERN\\Robot3T\\dataset\\_3D",
+        "--output",
+        "${workspaceFolder}\\output_landmarks\\gui_labels"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": false,
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Run Benchmark P1 / P3 / P4 (25 Test Samples)",
+      "type": "process",
+      "command": "${workspaceFolder}\\.venv_garment\\Scripts\\python.exe",
+      "args": [
+        "-u",
+        "${workspaceFolder}\\landmarks_3d\\run_benchmark_p1_p3_p4.py",
+        "--max-samples",
+        "25"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": true,
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": []
+    }
+  ]
+}

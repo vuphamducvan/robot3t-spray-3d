@@ -1,0 +1,21 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Open Landmark + Spray Planner",
+      "type": "debugpy",
+      "request": "launch",
+      "python": "${workspaceFolder}\\.venv_garment\\Scripts\\python.exe",
+      "program": "${workspaceFolder}\\landmarks_3d\\landmark_gui.py",
+      "cwd": "${workspaceFolder}",
+      "args": [
+        "--ply-dir",
+        "D:\\INTERN\\Robot3T\\dataset\\_3D",
+        "--output",
+        "${workspaceFolder}\\output_landmarks\\gui_labels"
+      ],
+      "console": "integratedTerminal",
+      "justMyCode": true
+    }
+  ]
+}

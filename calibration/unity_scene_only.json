@@ -1,0 +1,72 @@
+{
+  "schema": "cr10a.camera-coordinates.v1",
+  "scope": "unity_scene_only",
+  "source_frame": "camera_zivid",
+  "target_frame": "unity_robot_global",
+  "unit": "mm",
+  "transform_id": "unity_ef934cdfaac4",
+  "matrix": [
+    [
+      0.0,
+      1.0,
+      0.0,
+      765.0
+    ],
+    [
+      -1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      -1.0,
+      1685.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "created_at": "2026-10-29T07:42:48.978898+00:00",
+  "scene": "D:\\Download\\robot3t_phun-main\\robot3t_phun-main\\dobot_cr10a\\Assets\\Scenes\\SampleScene.unity",
+  "scene_sha256": "8159e7e933eb8e4e949dcc04863853ded51b73927657dff8270517806137be22",
+  "camera_origin_unity_m": [
+    0.0,
+    1.685,
+    0.335
+  ],
+  "global_to_unity_world_m": [
+    [
+      0.0,
+      -1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      -1.0,
+      0.0,
+      0.0,
+      1.1
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "cloud_path_from_scene": "Assets\\PointCloud\\full_cloud_world.ply",
+  "linear_determinant": -1.0,
+  "validation_status": "scene_consistency_only_not_measured_calibration",
+  "robot_execution_authorized": false
+}

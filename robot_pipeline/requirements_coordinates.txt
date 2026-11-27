@@ -1,0 +1,3 @@
+numpy>=1.24
+opencv-python-headless>=4.10
+# Record resolved versions: python -m pip freeze > coordinates_environment.txt
