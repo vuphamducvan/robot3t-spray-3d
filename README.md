@@ -2,6 +2,16 @@
 
 Hệ thống tự động thu nhận đám mây điểm 3D từ camera **Zivid 2 M70**, nhận diện **12 mốc giải phẫu 3D (YOLO-Pose)**, phân loại kích thước quần, sinh & chuyển quỹ đạo phun theo **4 phương pháp (`P1`, `P3`, `P4`, `P3+P4`)**, giải động học nghịch 6-DOF và kiểm tra an toàn cho **Dobot CR10A**, điều khiển trực quan qua **Web Studio (HTTP + UDP realtime)** và mô phỏng trực tiếp trên **Unity 6**.
 
+## Tải bộ dữ liệu ảnh 2D & 3D (Google Drive)
+
+Do bộ dữ liệu ảnh RGB 2D và đám mây điểm 3D `.ply` có dung lượng lớn (~10 GB) vượt giới hạn lưu trữ Git, toàn bộ dữ liệu mẫu được lưu trữ tại Google Drive:
+
+- **Link tải Dataset 2D / 3D:** https://drive.google.com/drive/folders/1SgVTqsZ_txfixqRiVQi5zYIRzL1rIs78
+
+Sau khi tải về và giải nén, đặt dữ liệu vào một trong hai vị trí sau:
+- Mặc định: `D:\INTERN\Robot3T\dataset\_3D` (và `_2D`), hoặc
+- Đặt ngay trong thư mục dự án `dataset\_3D` rồi chạy Web Server với tham số `--dataset-dir dataset\_3D` (ảnh chụp trực tiếp từ Zivid đặt tại `output_spray_plans\zivid_live`).
+
 ## Kiến trúc hệ thống
 
 ```text
